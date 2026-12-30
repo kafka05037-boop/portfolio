@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВОЗЛЕ ГОР — Дагестанская кухня</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="header">
+    <a href="#" class="logo">ВОЗЛЕ ГОР</a>
+    <nav>
+        <a href="#about">О НАС</a>
+        <a href="#menu">МЕНЮ</a>
+        <a href="#contacts">КОНТАКТЫ</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p>ВКУС ТРАДИЦИЙ</p>
+        <h1>ВКУС НАШИХ ГОР.</h1>
+        <a href="#menu" class="hero-button">НАШЕ МЕНЮ</a>
+    </div>
+</section>
+
+<section class="about reveal" id="about">
+    <p class="section-label">01 / О НАС</p>
+    <h2>НЕ ПРОСТО ЕДА.<br>ЧАСТЬ КУЛЬТУРЫ.</h2>
+    <p>
+        Дагестанская кухня — это простые продукты,
+        насыщенные вкусы и традиции гостеприимства.
+        Мы собрали блюда, которые напоминают о доме,
+        семейных застольях и тепле гор.
+    </p>
+</section>
+
+<section class="menu" id="menu">
+    <p class="section-label reveal">02 / НАШЕ МЕНЮ</p>
+    <h2 class="reveal">ВЫБИРАЙТЕ ПО ВКУСУ.</h2>
+
+    <div class="menu-grid">
+
+        <div class="dish-card reveal">
+            <div class="dish-image dish-one"></div>
+            <div class="dish-info">
+                <h3>Аварский хинкал</h3>
+                <span>550 ₽</span>
+            </div>
+        </div>
+
+        <div class="dish-card reveal">
+            <div class="dish-image dish-two"></div>
+            <div class="dish-info">
+                <h3>Чуду с мясом</h3>
+                <span>350 ₽</span>
+            </div>
+        </div>
+
+        <div class="dish-card reveal">
+            <div class="dish-image dish-three"></div>
+            <div class="dish-info">
+                <h3>Курзе</h3>
+                <span>400 ₽</span>
+            </div>
+        </div>
+
+        <div class="dish-card reveal">
+            <div class="dish-image dish-four"></div>
+            <div class="dish-info">
+                <h3>Чуду с творогом</h3>
+                <span>300 ₽</span>
+            </div>
+        </div>
+
+        <div class="dish-card reveal">
+            <div class="dish-image dish-five"></div>
+            <div class="dish-info">
+                <h3>Шашлык</h3>
+                <span>650 ₽</span>
+            </div>
+        </div>
+
+        <div class="dish-card reveal">
+            <div class="dish-image dish-six"></div>
+            <div class="dish-info">
+                <h3>Урбеч</h3>
+                <span>250 ₽</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="contacts reveal" id="contacts">
+    <p class="section-label">03 / КОНТАКТЫ</p>
+    <h2>БУДЕМ РАДЫ ВАС ВИДЕТЬ.</h2>
+    <p>Приходите попробовать вкус настоящего Дагестана.</p>
+    <a href="#booking" class="hero-button">ЗАБРОНИРОВАТЬ СТОЛ</a>
+</section>
+
+<section class="booking reveal" id="booking">
+    <h2>ЗАБРОНИРОВАТЬ СТОЛ</h2>
+
+    <form id="booking-form">
+        <input type="text" placeholder="Ваше имя" required>
+        <input type="tel" placeholder="Номер телефона" required>
+        <input type="date" required>
+        <input type="number" placeholder="Количество гостей" min="1" required>
+        <button type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
+    </form>
+
+    <p id="booking-message"></p>
+</section>
+
+<footer>
+    <p>ВОЗЛЕ ГОР</p>
+    <span>ВКУС НАШИХ ГОР.</span>
+</footer>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("show");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+    });
+
+    const form = document.getElementById("booking-form");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        document.getElementById("booking-message").textContent =
+            "Спасибо! Это демонстрационная заявка.";
+
+        form.reset();
+    });
+</script>
+
+</body>
+</html>

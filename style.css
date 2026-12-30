@@ -1,0 +1,527 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: #f2f2f0;
+    font-family: 'DM Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.header {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #252525;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #858585;
+}
+
+nav {
+    display: flex;
+    gap: 38px;
+}
+
+nav a {
+    font-size: 13px;
+    color: #a4a4a4;
+    transition: color .3s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.header-button {
+    padding: 12px 20px;
+    border: 1px solid #454545;
+    border-radius: 3px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.header-button:hover {
+    background: #f2f2f0;
+    color: #101010;
+}
+
+.hero {
+    min-height: 570px;
+    padding: 120px 12% 65px;
+    position: relative;
+    border-bottom: 1px solid #252525;
+}
+
+.hero-label,
+.section-label {
+    color: #858585;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b7d5a5;
+    margin-right: 9px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: 1.08;
+    letter-spacing: -5px;
+    font-weight: 700;
+    margin-top: 40px;
+}
+
+.hero h1 span,
+.about h2 span,
+.contact h2 span,
+.section-heading h2 span,
+.reviews h2 span {
+    color: #777777;
+}
+
+.hero-bottom {
+    margin-top: 48px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    max-width: 760px;
+}
+
+.hero-bottom p {
+    color: #999999;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 390px;
+}
+
+.explore {
+    font-size: 12px;
+    border-bottom: 1px solid #777;
+    padding-bottom: 9px;
+    transition: .3s;
+}
+
+.explore:hover {
+    color: #aaa;
+}
+
+.explore span {
+    margin-left: 15px;
+}
+
+.hero-number {
+    position: absolute;
+    right: 8%;
+    bottom: 65px;
+    color: #555;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.projects {
+    padding: 110px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 50px;
+}
+
+.section-heading h2,
+.reviews h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(30px, 4vw, 45px);
+    letter-spacing: -2px;
+    margin-top: 15px;
+}
+
+.section-heading > p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: right;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    min-width: 0;
+}
+
+.project-image {
+    height: 370px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.noir .project-image {
+    background: linear-gradient(145deg, #292929, #111);
+}
+
+.restaurant .project-image {
+    background: linear-gradient(145deg, #8b6950, #39291e);
+}
+
+.gaming .project-image {
+    background: linear-gradient(145deg, #142d38, #10151e);
+}
+
+.project-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,.1);
+    transition: .4s;
+}
+
+.project-image:hover::after {
+    background: rgba(0,0,0,.4);
+}
+
+.preview-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    transition: transform .4s;
+}
+
+.project-image:hover .preview-content {
+    transform: translateY(-12px);
+}
+
+.preview-small {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #c2c2c2;
+    margin-bottom: 20px;
+}
+
+.preview-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: 52px;
+    line-height: .95;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -3px;
+}
+
+.restaurant .preview-title {
+    color: #f0d7b8;
+}
+
+.gaming .preview-title {
+    color: #a9eaff;
+}
+
+.preview-line {
+    width: 40px;
+    height: 1px;
+    background: #aaa;
+    margin: 23px 0;
+}
+
+.preview-subtitle {
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #bcbcbc;
+}
+
+.view-project {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    z-index: 2;
+    font-size: 11px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: .3s;
+}
+
+.project-image:hover .view-project {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 22px;
+}
+
+.project-info h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.project-info p {
+    color: #888;
+    font-size: 11px;
+}
+
+.project-index {
+    color: #666;
+    font-size: 10px;
+}
+
+.about {
+    padding: 115px 12%;
+    border-top: 1px solid #252525;
+    border-bottom: 1px solid #252525;
+}
+
+.about h2,
+.contact h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(38px, 5vw, 65px);
+    letter-spacing: -3px;
+    line-height: 1.15;
+    margin: 30px 0;
+}
+
+.about p,
+.contact p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 490px;
+}
+
+.reviews {
+    padding: 110px 12%;
+    border-bottom: 1px solid #252525;
+}
+
+.reviews h2 {
+    margin-bottom: 40px;
+}
+
+.review-empty {
+    border: 1px solid #292929;
+    padding: 45px;
+    max-width: 650px;
+    background: #141414;
+}
+
+.review-mark {
+    color: #777;
+    font-family: Georgia, serif;
+    font-size: 55px;
+}
+
+.review-empty h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 20px;
+    margin: 10px 0;
+}
+
+.review-empty p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.contact {
+    padding: 120px 12%;
+}
+
+.contact-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 16px 27px;
+    background: #f0f0ee;
+    color: #111;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.contact-button:hover {
+    background: #bcbcbc;
+}
+
+.telegram-name {
+    display: block;
+    margin-top: 15px;
+    color: #777;
+    font-size: 11px;
+}
+
+footer {
+    padding: 30px 8%;
+    border-top: 1px solid #252525;
+    display: flex;
+    justify-content: space-between;
+    color: #666;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+footer a:hover {
+    color: white;
+}
+
+@media (max-width: 800px) {
+    .header {
+        padding: 0 5%;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .header-button {
+        display: none;
+    }
+
+    .hero {
+        padding: 100px 7% 75px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .hero-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .hero-number {
+        right: 7%;
+        bottom: 35px;
+    }
+
+    .projects {
+        padding: 80px 7%;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .project-image {
+        height: 300px;
+    }
+
+    .about,
+    .contact,
+    .reviews {
+        padding: 90px 7%;
+    }
+}
+
+@media (max-width: 550px) {
+    .header {
+        height: 70px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 10px;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding-top: 105px;
+    }
+
+    .hero h1 {
+        font-size: 47px;
+    }
+
+    .hero-bottom p {
+        font-size: 12px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .section-heading > p {
+        text-align: left;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .project-image {
+        height: 340px;
+    }
+
+    .view-project {
+        opacity: 1;
+        transform: none;
+    }
+
+    .about h2,
+    .contact h2 {
+        font-size: 39px;
+        letter-spacing: -2px;
+    }
+
+    .review-empty {
+        padding: 25px;
+    }
+
+    footer {
+        padding: 25px 6%;
+        font-size: 8px;
+    }
+}

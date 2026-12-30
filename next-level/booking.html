@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080811">
+    <title>NEXT LEVEL — Бронирование</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 80% 10%, rgba(211,66,255,0.12), transparent 30%),
+                #080811;
+        }
+
+        .booking-page {
+            min-height: 100vh;
+            padding: 130px 8% 80px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #aaa9bd;
+            margin-bottom: 45px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            color: #df49ff;
+        }
+
+        .booking-heading {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(30px, 5vw, 55px);
+            margin-bottom: 15px;
+        }
+
+        .booking-heading span {
+            color: #d342ff;
+        }
+
+        .booking-subtitle {
+            color: #aaa9bd;
+            font-size: 19px;
+            margin-bottom: 45px;
+        }
+
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .booking-form,
+        .booking-summary {
+            background: #10101d;
+            border: 1px solid #29263a;
+            padding: 35px;
+        }
+
+        .form-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #aaa9bd;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 16px;
+            background: #080811;
+            border: 1px solid #302b43;
+            color: white;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 17px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #d342ff;
+            box-shadow: 0 0 12px rgba(211,66,255,0.15);
+        }
+
+        .form-group select option {
+            background: #10101d;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .zone-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .zone-option {
+            position: relative;
+        }
+
+        .zone-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .zone-option label {
+            display: block;
+            padding: 22px;
+            background: #080811;
+            border: 1px solid #302b43;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .zone-option input:checked + label {
+            border-color: #d342ff;
+            background: rgba(211,66,255,0.08);
+            box-shadow: 0 0 18px rgba(211,66,255,0.12);
+        }
+
+        .zone-option strong {
+            display: block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .zone-option span {
+            color: #aaa9bd;
+            font-size: 15px;
+        }
+
+        .zone-price {
+            color: #df49ff !important;
+            display: block;
+            margin-top: 12px;
+            font-weight: 700;
+        }
+
+        .booking-summary {
+            border-color: rgba(211,66,255,0.4);
+        }
+
+        .summary-label {
+            color: #d342ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 17px 0;
+            border-bottom: 1px solid #29263a;
+            color: #aaa9bd;
+            font-size: 17px;
+        }
+
+        .summary-row strong {
+            color: white;
+            text-align: right;
+        }
+
+        .summary-total {
+            margin-top: 25px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 25px;
+            color: #df49ff;
+        }
+
+        .submit-button {
+            width: 100%;
+            justify-content: center;
+            cursor: pointer;
+            margin-top: 25px;
+        }
+
+        .form-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #d342ff;
+            color: #e8a4ff;
+            line-height: 1.5;
+        }
+
+        .form-message.active {
+            display: block;
+        }
+
+        .booking-note {
+            color: #77768a;
+            font-size: 13px;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 800px) {
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .booking-page {
+                padding: 110px 6% 50px;
+            }
+
+            .booking-form,
+            .booking-summary {
+                padding: 22px;
+            }
+
+            .form-row,
+            .zone-options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">
+            NEXT<span>LEVEL</span>
+            <small>CYBER GAMING CLUB</small>
+        </a>
+
+        <a href="index.html" class="header-button">НА ГЛАВНУЮ ↗</a>
+    </header>
+
+    <main class="booking-page">
+
+        <a href="index.html" class="back-link">← Вернуться на главную</a>
+
+        <div class="section-label">04 / RESERVATION SYSTEM</div>
+
+        <h1 class="booking-heading">
+            ВЫБЕРИ СВОЁ <span>МЕСТО</span>
+        </h1>
+
+        <p class="booking-subtitle">
+            Настрой свою игровую сессию и отправь заявку.
+        </p>
+
+        <div class="booking-layout">
+
+            <form class="booking-form" id="bookingForm">
+
+                <h2 class="form-title">01 / ВЫБОР ЗОНЫ</h2>
+
+                <div class="zone-options">
+
+                    <div class="zone-option">
+                        <input type="radio" name="zone" id="standard"
+                               value="STANDARD" data-price="200" checked>
+
+                        <label for="standard">
+                            <strong>STANDARD</strong>
+                            <span>Классическое игровое место</span>
+                            <span class="zone-price">200 ₽ / час</span>
+                        </label>
+                    </div>
+
+                    <div class="zone-option">
+                        <input type="radio" name="zone" id="vip"
+                               value="VIP ZONE" data-price="350">
+
+                        <label for="vip">
+                            <strong>VIP ZONE</strong>
+                            <span>Повышенный комфорт</span>
+                            <span class="zone-price">350 ₽ / час</span>
+                        </label>
+                    </div>
+
+                </div>
+
+                <h2 class="form-title" style="margin-top: 40px;">
+                    02 / ПАРАМЕТРЫ БРОНИ
+                </h2>
+
+                <div class="form-group">
+                    <label for="seat">Игровое место</label>
+                    <select id="seat" required>
+                        <option value="Место 01">Место 01</option>
+                        <option value="Место 02">Место 02</option>
+                        <option value="Место 03">Место 03</option>
+                        <option value="Место 04">Место 04</option>
+                        <option value="Место 05">Место 05</option>
+                        <option value="Место 06">Место 06</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="date">Дата</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="time">Время начала</label>
+                        <select id="time" required>
+                            <option value="10:00">10:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="18:00">18:00</option>
+                            <option value="20:00">20:00</option>
+                            <option value="22:00">22:00</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Продолжительность</label>
+                    <select id="duration" required>
+                        <option value="1">1 час</option>
+                        <option value="2">2 часа</option>
+                        <option value="3">3 часа</option>
+                        <option value="4">4 часа</option>
+                        <option value="5">5 часов</option>
+                    </select>
+                </div>
+
+                <h2 class="form-title" style="margin-top: 35px;">
+                    03 / ТВОИ ДАННЫЕ
+                </h2>
+
+                <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name"
+                           placeholder="Как тебя зовут?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Номер телефона</label>
+                    <input type="tel" id="phone"
+                           placeholder="+7 (___) ___-__-__" required>
+                </div>
+
+                <button type="submit" class="main-button submit-button">
+                    ОТПРАВИТЬ ЗАЯВКУ ↗
+                </button>
+
+                <div class="form-message" id="formMessage">
+                    Заявка создана в демонстрационном режиме.
+                    Реальное бронирование пока не подключено.
+                </div>
+
+            </form>
+
+            <aside class="booking-summary">
+
+                <div class="summary-label">YOUR SESSION</div>
+
+                <h2 class="form-title">ДЕТАЛИ БРОНИ</h2>
+
+                <div class="summary-row">
+                    <span>Зона</span>
+                    <strong id="summaryZone">STANDARD</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Место</span>
+                    <strong id="summarySeat">Место 01</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Продолжительность</span>
+                    <strong id="summaryDuration">1 час</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Цена за час</span>
+                    <strong id="summaryPrice">200 ₽</strong>
+                </div>
+
+                <div class="summary-total">
+                    ИТОГО: <span id="summaryTotal">200 ₽</span>
+                </div>
+
+                <p class="booking-note">
+                    Итоговая стоимость рассчитывается автоматически
+                    на основе выбранной зоны и продолжительности.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <script>
+        const form = document.getElementById("bookingForm");
+
+        const zoneInputs = document.querySelectorAll('input[name="zone"]');
+        const seat = document.getElementById("seat");
+        const duration = document.getElementById("duration");
+
+        const summaryZone = document.getElementById("summaryZone");
+        const summarySeat = document.getElementById("summarySeat");
+        const summaryDuration = document.getElementById("summaryDuration");
+        const summaryPrice = document.getElementById("summaryPrice");
+        const summaryTotal = document.getElementById("summaryTotal");
+
+        const dateInput = document.getElementById("date");
+
+        const today = new Date();
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        dateInput.min = localDate;
+
+        function updateSummary() {
+            const selectedZone = document.querySelector(
+                'input[name="zone"]:checked'
+            );
+
+            const price = Number(selectedZone.dataset.price);
+            const hours = Number(duration.value);
+            const total = price * hours;
+
+            summaryZone.textContent = selectedZone.value;
+            summarySeat.textContent = seat.value;
+            summaryDuration.textContent = hours + " ч.";
+            summaryPrice.textContent = price + " ₽";
+            summaryTotal.textContent = total + " ₽";
+        }
+
+        zoneInputs.forEach(input => {
+            input.addEventListener("change", updateSummary);
+        });
+
+        seat.addEventListener("change", updateSummary);
+        duration.addEventListener("change", updateSummary);
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            if (!form.reportValidity()) return;
+
+            document.getElementById("formMessage").classList.add("active");
+        });
+
+        updateSummary();
+    </script>
+
+</body>
+</html>
